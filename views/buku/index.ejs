@@ -1,0 +1,83 @@
+<div class="header-actions">
+    <h2>Daftar Buku</h2>
+    <a href="/buku/create" class="btn btn-primary"> Tambah Buku</a>
+</div>
+
+<% if (buku.length > 0) { %>
+    <div class="table-responsive">
+        <table class="book-table">
+            <thead>
+                <tr>
+                    <th width="5%">No</th>
+                    <th width="30%">Judul</th>
+                    <th width="25%">Pengarang</th>
+                    <th width="15%">Tahun</th>
+                    <th width="15%">Halaman</th>
+                    <th width="10%">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% buku.forEach((b, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= b.judul %></td>
+                    <td><%= b.pengarang %></td>
+                    <td><%= b.tahun_terbit || '-' %></td>
+                    <td><%= b.jumlah_halaman || '-' %></td>
+                    <td class="actions">
+                        <a href="/buku/<%= b.id %>/edit" class="btn btn-warning">Edit</a>
+                        <form action="/buku/<%= b.id %>/delete" method="POST" onsubmit="return confirm('Yakin hapus buku ini?')">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+<% } else { %>
+    <div class="empty-state">
+        <p>Belum ada data buku?</p>
+    </div>
+<% } %>
+
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+    .book-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 0.95rem;
+    }
+    .book-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        padding: 12px 15px;
+        text-align: left;
+    }
+    .book-table td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #eee;
+    }
+    .book-table tr:hover {
+        background-color: #f8f9fa;
+    }
+    .actions {
+        display: flex;
+        gap: 5px;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 40px 0;
+        color: #7f8c8d;
+        font-size: 1.1rem;
+    }
+</style>

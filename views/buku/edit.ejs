@@ -1,0 +1,70 @@
+<h2>✏️ Edit Data Buku</h2>
+
+<form class="book-form" method="POST" action="/buku/<%= buku.id %>/update">
+    <div class="form-group">
+        <label for="judul">Judul Buku</label>
+        <input type="text" id="judul" name="judul" value="<%= buku.judul %>" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="pengarang">Pengarang</label>
+        <input type="text" id="pengarang" name="pengarang" value="<%= buku.pengarang %>" required>
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label for="tahun_terbit">Tahun Terbit</label>
+            <input type="number" id="tahun_terbit" name="tahun_terbit" value="<%= buku.tahun_terbit || '' %>">
+        </div>
+        
+        <div class="form-group">
+            <label for="jumlah_halaman">Jumlah Halaman</label>
+            <input type="number" id="jumlah_halaman" name="jumlah_halaman" value="<%= buku.jumlah_halaman || '' %>">
+        </div>
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><span style="color: aquamarine;">Ubah</span></button>
+        <a href="/buku" class="btn btn-secondary"><span style="color: red;">Batal</span></a>
+    </div>
+</form>
+
+<style>
+    .book-form {
+        max-width: 600px;
+        margin-top: 20px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-row {
+        display: flex;
+        gap: 15px;
+    }
+    .form-row .form-group {
+        flex: 1;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #2c3e50;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    input:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(52,152,219,0.2);
+    }
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+</style>
